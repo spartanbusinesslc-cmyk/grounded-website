@@ -15,7 +15,7 @@
   const KV_KEY  = 'UpP5xc';
   const KV_LIST = 'TKGvVv';
   const DELAY   = 7000;
-  const STORE   = 'ep_wheel_bf26'; // new key so earlier visitors see the Black Friday wheel once
+  const STORE   = 'ep_wheel_xmas26'; // new key so earlier visitors see the Christmas wheel once
   const DAYS_30 = 30 * 24 * 60 * 60 * 1000;
 
   // Slices run clockwise from the top. All slices are the same size and equally likely,
@@ -97,9 +97,9 @@
 <div id="ep-ov">
   <div id="ep-box" role="dialog" aria-modal="true" aria-labelledby="ep-hd" tabindex="-1">
     <button id="ep-x" aria-label="Close">&#x2715;</button>
-    <p id="ep-ey">Black Friday Weekend</p>
-    <h2 id="ep-hd">Spin the Black Friday wheel</h2>
-    <p id="ep-sub">Every spin wins. Free soap is on the wheel 👀</p>
+    <p id="ep-ey">Christmas at EARTHED</p>
+    <h2 id="ep-hd">Spin the Christmas wheel</h2>
+    <p id="ep-sub">Every spin wins. Free soap is on the wheel 🎄</p>
     <div id="ep-wheel-wrap"><div id="ep-ptr"></div>${wheelSvg()}</div>
     <button id="ep-spin" type="button">Spin the wheel</button>
     <div id="ep-result">
