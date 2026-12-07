@@ -40,7 +40,7 @@
 #ep-x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.15);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;color:rgba(255,255,255,.85);font-size:1.1rem;display:flex;align-items:center;justify-content:center;}
 #ep-x:hover{background:rgba(255,255,255,.28);}
 #ep-ey{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E8B04B;margin:0 0 8px;}
-#ep-hd{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.5rem,4vw,1.9rem);font-weight:600;color:#fff;line-height:1.15;margin:0 0 8px;}
+#ep-hd{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.5rem,4vw,1.9rem);font-weight:600;color:#fff;line-height:1.15;margin:0 0 14px;}
 #ep-sub{font-size:.82rem;color:rgba(255,255,255,.78);margin:0 0 16px;line-height:1.5;}
 #ep-wheel-wrap{position:relative;width:240px;height:240px;margin:0 auto 16px;}
 #ep-ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #E8B04B;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));z-index:2;}
@@ -105,7 +105,7 @@
     <button id="ep-x" aria-label="Close">&#x2715;</button>
     <p id="ep-ey">Christmas at EARTHED</p>
     <h2 id="ep-hd">Spin the Christmas wheel</h2>
-    <p id="ep-sub">Every spin wins. Free soap is on the wheel 🎄</p>
+    <p id="ep-sub" hidden></p>
     <div id="ep-wheel-wrap"><div id="ep-ptr"></div>${wheelSvg()}</div>
     <button id="ep-spin" type="button">Spin the wheel</button>
     <div id="ep-result">
@@ -157,7 +157,7 @@
     function showResult(p) {
       prize = p;
       $('ep-hd').textContent = p.win;
-      $('ep-sub').textContent = 'Enter your email to claim your prize.';
+      $('ep-sub').textContent = 'Enter your email to claim your prize.'; $('ep-sub').hidden = false;
       $('ep-spin').hidden = true;
       $('ep-result').classList.add('show');
       $('ep-em').focus({ preventScroll: true });
