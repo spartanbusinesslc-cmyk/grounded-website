@@ -975,3 +975,21 @@ section { padding: var(--section-pad) 0; }
 .also-like-card { position: relative; transition: box-shadow 0.2s, transform 0.2s; }
 .also-like-card .btn::after { content: ""; position: absolute; inset: 0; }
 .also-like-card:hover { box-shadow: 0 6px 20px rgba(28,28,28,0.10); transform: translateY(-2px); }
+
+/* ---- Christmas: faint falling snow (remove this block after the holidays) ---- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background-image:
+    radial-gradient(circle at 20px 30px,rgba(205,218,230,.95) 0,rgba(205,218,230,.95) 2.5px,transparent 3.5px),
+    radial-gradient(circle at 90px 120px,rgba(205,218,230,.9) 0,rgba(205,218,230,.9) 3px,transparent 4px),
+    radial-gradient(circle at 160px 60px,rgba(205,218,230,.9) 0,rgba(205,218,230,.9) 2px,transparent 3px),
+    radial-gradient(circle at 230px 190px,rgba(205,218,230,.85) 0,rgba(205,218,230,.85) 3px,transparent 4px);
+  background-size:260px 260px,320px 320px,200px 200px,380px 380px;
+  opacity:.75;
+  animation:xmas-snow 22s linear infinite;
+}
+@keyframes xmas-snow{
+  from{background-position:0 0,0 0,0 0,0 0;}
+  to{background-position:30px 260px,-40px 320px,20px 200px,-30px 380px;}
+}
+@media (prefers-reduced-motion:reduce){body::before{animation:none;}}
