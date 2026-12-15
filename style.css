@@ -993,3 +993,19 @@ body::before{
   to{background-position:30px 260px,-40px 320px,20px 200px,-30px 380px;}
 }
 @media (prefers-reduced-motion:reduce){body::before{animation:none;}}
+
+/* ---- Christmas order cut-off strip (remove after Christmas) ---- */
+.xmas-cutoff-bar {
+  background: #2E4433;
+  color: #F2D9A0;
+  text-align: center;
+  font-family: var(--body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+}
+@media (max-width: 600px) {
+  .xmas-cutoff-bar { font-size: min(0.66rem, 3vw); letter-spacing: 0.03em; padding: 8px 8px; }
+}
