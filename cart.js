@@ -171,6 +171,28 @@ function renderCart() {
   }
 }
 
+// Pre-select "Ship to" from the visitor's country. A choice they make themselves wins.
+const EUROPE_COUNTRIES = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE NO IS LI CH".split(" ");
+async function autoSelectRegion() {
+  const select = document.getElementById("cart-region");
+  if (!select) return;
+  const apply = (value) => {
+    select.value = value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  select.addEventListener("change", (e) => {
+    if (e.isTrusted) try { sessionStorage.setItem("earthed_region", select.value); } catch (err) {}
+  });
+  let chosen = null;
+  try { chosen = sessionStorage.getItem("earthed_region"); } catch (err) {}
+  if (chosen) return apply(chosen);
+  try {
+    const { country } = await (await fetch("/api/country")).json();
+    if (!country || ["GB", "GG", "JE", "IM"].includes(country)) return;
+    apply(EUROPE_COUNTRIES.includes(country) ? "europe" : "row");
+  } catch (err) {}
+}
+
 function openCart() {
   document.getElementById("cart-drawer")?.classList.add("cart-open");
   document.getElementById("cart-overlay")?.classList.add("cart-open");
@@ -306,6 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Re-run nudge when region changes
   document.getElementById("cart-region")?.addEventListener("change", () => renderCart());
+  autoSelectRegion();
 
   // Escape key closes cart
   document.addEventListener("keydown", (e) => {
