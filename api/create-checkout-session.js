@@ -21,6 +21,11 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 const { PRICE_MAP } = require("./_prices");
 
+// Delivery countries. UK includes the Channel Islands and Isle of Man.
+// "Rest of World" is everywhere else Stripe supports, apart from Russia and Belarus.
+const UK_COUNTRIES = ["GB","GG","JE","IM"];
+const ROW_COUNTRIES = "AC AD AE AF AG AI AL AM AO AQ AR AU AW AX AZ BA BB BD BF BH BI BJ BL BM BN BO BQ BR BS BT BV BW BZ CA CD CF CG CI CK CL CM CN CO CR CV CW DJ DM DO DZ EC EG EH ER ET FJ FK FO GA GD GE GF GH GI GL GM GN GP GQ GS GT GU GW GY HK HN HT ID IL IN IO IQ JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LK LR LS LY MA MC MD ME MF MG MK ML MM MN MO MQ MR MS MU MV MW MX MY MZ NA NC NE NG NI NP NR NU NZ OM PA PE PF PG PH PK PM PN PR PS PY QA RE RS RW SA SB SC SG SH SJ SL SM SN SO SR SS ST SV SX SZ TA TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VN VU WF WS XK YE YT ZA ZM ZW".split(" ");
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -95,14 +100,12 @@ module.exports = async (req, res) => {
           shippingPriceId = is3m ? process.env.SHIPPING_RATE_SUB_EUROPE_3M : process.env.SHIPPING_RATE_SUB_EUROPE;
         }
       } else if (shippingRegion === "row") {
-        allowedCountries = [
-          "AU","CA","US","NZ","JP","SG","HK","AE","ZA","BR","MX","IN","KR","TW"
-        ];
+        allowedCountries = ROW_COUNTRIES;
         if (subtotalPence < 7500) {
           shippingPriceId = is3m ? process.env.SHIPPING_RATE_SUB_ROW_3M : process.env.SHIPPING_RATE_SUB_ROW;
         }
       } else {
-        allowedCountries = ["GB"];
+        allowedCountries = UK_COUNTRIES;
         if (subtotalPence < 2000) {
           shippingPriceId = is3m ? process.env.SHIPPING_RATE_SUB_UK_3M : process.env.SHIPPING_RATE_SUB_UK;
         }
@@ -132,9 +135,7 @@ module.exports = async (req, res) => {
         shippingOptions = subtotalPence >= 7500
           ? [{ shipping_rate: process.env.SHIPPING_RATE_ROW_FREE }]
           : [{ shipping_rate: process.env.SHIPPING_RATE_ROW }];
-        allowedCountries = [
-          "AU","CA","US","NZ","JP","SG","HK","AE","ZA","BR","MX","IN","KR","TW"
-        ];
+        allowedCountries = ROW_COUNTRIES;
       } else {
         // UK default
         if (subtotalPence >= 2000) {
@@ -148,7 +149,7 @@ module.exports = async (req, res) => {
             { shipping_rate: process.env.SHIPPING_RATE_EXPRESS },
           ];
         }
-        allowedCountries = ["GB"];
+        allowedCountries = UK_COUNTRIES;
       }
 
       sessionParams.shipping_options = shippingOptions;
