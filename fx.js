@@ -1,4 +1,4 @@
-/* Approximate local prices for overseas visitors, e.g. "£9.99  about $13.30".
+/* Approximate local prices for overseas visitors, e.g. "£9.99  approx. $13.30".
    Prices are only added with CSS (data-fx), so the page text is never changed.
    Preview from the UK by adding ?currency=USD to any page address. */
 (async function () {
@@ -21,7 +21,7 @@
     document.querySelectorAll(SELECTOR).forEach((el) => {
       const match = el.textContent.match(/£\s*([\d,]+(\.\d+)?)/);
       if (!match) return;
-      const text = "about " + format.format(parseFloat(match[1].replace(/,/g, "")) * info.rate);
+      const text = "approx. " + format.format(parseFloat(match[1].replace(/,/g, "")) * info.rate);
       if (el.dataset.fx !== text) el.dataset.fx = text;
     });
   }
