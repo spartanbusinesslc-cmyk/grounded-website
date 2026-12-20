@@ -993,3 +993,6 @@ body::before{
   to{background-position:30px 260px,-40px 320px,20px 200px,-30px 380px;}
 }
 @media (prefers-reduced-motion:reduce){body::before{animation:none;}}
+
+/* Approximate local currency under pound prices (see fx.js) */
+[data-fx]::after { content: attr(data-fx); display: block; font-family: var(--body); font-size: 0.72rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; opacity: 0.65; white-space: nowrap; text-decoration: none; }
