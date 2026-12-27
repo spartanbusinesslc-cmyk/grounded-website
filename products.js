@@ -57,6 +57,13 @@ const PRODUCTS = {
     swatch: "swatch-lip",
     image: "assets/cart-thumbs/lip-balm.webp"
   },
+  woodDish: {
+    name: "Handmade Olive Wood Soap Dish",
+    price: 4.99,
+    swatch: "swatch-dish",
+    image: "assets/cart-thumbs/soap-dish.webp",
+    gallery: ["assets/soap-dish-1.webp", "assets/soap-dish-2.webp", "assets/soap-dish-3.webp"]
+  },
   soapBundle: {
     name: "Soap 3-Pack (3 Bars)",
     price: 24.99,

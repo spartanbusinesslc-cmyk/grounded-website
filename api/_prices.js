@@ -8,6 +8,7 @@ const PRICE_MAP = {
   oliveMintTeaTree:    process.env.PRICE_OLIVE_MINT_TEA_TREE,
   bodyBalm:            process.env.PRICE_BODY_BALM,
   lipBalm:             process.env.PRICE_LIP_BALM,
+  woodDish:            "price_1UrEUu5eqX21Gs5oSwCJbXaD",
   soapBundle:          process.env.PRICE_SOAP_BUNDLE,
   balmBundle:          process.env.PRICE_BALM_BUNDLE,
   lipBundle:           process.env.PRICE_LIP_BUNDLE,

@@ -141,6 +141,20 @@ function renderCart() {
         `;
       })
       .join("");
+    // Add-on: offer the soap dish when there is soap in the cart
+    const hasSoap = entries.some(([id]) => /soap|olive|essentials/i.test(id) && id !== "woodDish");
+    if (hasSoap && !cart.woodDish && PRODUCTS.woodDish) {
+      const d = PRODUCTS.woodDish;
+      itemsEl.insertAdjacentHTML("beforeend", `
+        <div class="cart-addon">
+          <button type="button" class="cart-addon-img ${d.swatch}" data-addon-view="woodDish" aria-label="View larger photos of the soap dish" style="${d.image ? `background:none;` : ''}">${d.image ? `<img src="${d.image}" alt="${d.name}">` : ''}</button>
+          <div class="cart-addon-text">
+            <strong>Add a handmade olive wood soap dish</strong>
+            <span>Keeps your soap dry so it lasts longer. Each one is handmade, so grain varies.</span>
+          </div>
+          <button type="button" class="cart-addon-btn" data-addon-add="woodDish">Add £${d.price.toFixed(2)}</button>
+        </div>`);
+    }
   }
 
   const subtotal = cartSubtotal(cart);
@@ -317,7 +331,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const inc = e.target.closest("[data-cart-inc]");
     const dec = e.target.closest("[data-cart-dec]");
     const rem = e.target.closest("[data-cart-remove]");
+    const addon = e.target.closest("[data-addon-add]");
+    const view = e.target.closest("[data-addon-view]");
     const cart = getCart();
+
+    if (view) { openDishModal(); return; }
+
+    if (addon) { setQty(addon.dataset.addonAdd, 1); return; }
 
     if (inc) setQty(inc.dataset.cartInc, (cart[inc.dataset.cartInc] || 0) + 1);
     if (dec) setQty(dec.dataset.cartDec, (cart[dec.dataset.cartDec] || 0) - 1);
@@ -400,3 +420,35 @@ function applySoldOutUI() {
   });
 }
 applySoldOutUI();
+
+// ---- Soap dish add-on: photo pop-up ----
+function openDishModal() {
+  const d = PRODUCTS.woodDish;
+  if (!d || !d.gallery) return;
+  document.getElementById("dish-modal")?.remove();
+  const m = document.createElement("div");
+  m.id = "dish-modal";
+  m.innerHTML = `
+    <div class="dish-backdrop" data-dish-close></div>
+    <div class="dish-box" role="dialog" aria-modal="true" aria-label="${d.name}">
+      <button type="button" class="dish-x" aria-label="Close" data-dish-close>×</button>
+      <img class="dish-main" src="${d.gallery[0]}" alt="${d.name}">
+      <div class="dish-thumbs">${d.gallery.map((g, i) => `<button type="button" class="${i === 0 ? "on" : ""}" data-dish-img="${g}"><img src="${g}" alt="Photo ${i + 1}"></button>`).join("")}</div>
+      <h3>${d.name}</h3>
+      <p>Each dish is handmade from olive wood, so the grain and color are one of a kind. This keeps your soap out of the water, allowing it to dry between use and last longer.</p>
+      <button type="button" class="btn btn-solid dish-add" data-dish-add>Add to Cart · £${d.price.toFixed(2)}</button>
+    </div>`;
+  m.addEventListener("click", (e) => {
+    const img = e.target.closest("[data-dish-img]");
+    if (img) {
+      m.querySelector(".dish-main").src = img.dataset.dishImg;
+      m.querySelectorAll(".dish-thumbs button").forEach((b) => b.classList.toggle("on", b === img));
+      return;
+    }
+    if (e.target.closest("[data-dish-add]")) { setQty("woodDish", 1); m.remove(); if (typeof openCart === "function") openCart(); return; }
+    if (e.target.closest("[data-dish-close]")) m.remove();
+  });
+  document.body.appendChild(m);
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("dish-modal")?.remove(); });
+document.addEventListener("click", (e) => { if (e.target.closest("[data-open-dish]")) openDishModal(); });
