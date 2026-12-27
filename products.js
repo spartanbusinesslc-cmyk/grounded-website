@@ -62,22 +62,22 @@ const PRODUCTS = {
     price: 4.99,
     swatch: "swatch-dish",
     image: "assets/cart-thumbs/soap-dish.webp",
-    gallery: ["assets/soap-dish-1.webp", "assets/soap-dish-2.webp", "assets/soap-dish-3.webp"]
+    gallery: ["assets/soap-dish-2.webp", "assets/soap-dish-1.webp", "assets/soap-dish-3.webp"]
   },
   soapBundle: {
-    name: "Soap 3-Pack (3 Bars)",
+    name: "Soap 3-Pack",
     price: 24.99,
     swatch: "swatch-soap",
     image: "assets/cart-thumbs/soap-bundle.webp"
   },
   balmBundle: {
-    name: "Body Balm 3-Pack (3 Jars)",
+    name: "Body Balm 3-Pack",
     price: 49.98,
     swatch: "swatch-balm",
     image: "assets/cart-thumbs/tallow-trio.webp"
   },
   lipBundle: {
-    name: "Lip Balm 3-Pack (3 Tins)",
+    name: "Lip Balm 3-Pack",
     price: 19.99,
     swatch: "swatch-lip",
     image: "assets/cart-thumbs/lip-balm-trio.webp"
