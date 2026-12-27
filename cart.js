@@ -149,7 +149,7 @@ function renderCart() {
         <div class="cart-addon">
           <button type="button" class="cart-addon-img ${d.swatch}" data-addon-view="woodDish" aria-label="View larger photos of the soap dish" style="${d.image ? `background:none;` : ''}">${d.image ? `<img src="${d.image}" alt="${d.name}">` : ''}</button>
           <div class="cart-addon-text">
-            <strong>Add A Handmade Wood Soap Dish</strong>
+            <strong>Add A Wooden Soap Dish</strong>
             <span>Keeps your soap dry so it lasts longer. Each one is handmade, so grain varies.</span>
           </div>
           <button type="button" class="cart-addon-btn" data-addon-add="woodDish">Add £${d.price.toFixed(2)}</button>
