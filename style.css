@@ -1025,3 +1025,20 @@ body::before{
 .dish-teaser:hover { border-color:var(--olive); }
 
 .dish-add { width:100%; display:flex; align-items:center; justify-content:center; text-align:center; }
+
+/* Soap dish add-on: keep the title on one line on phones */
+.dish-teaser .bb-option-name, .cart-addon-text strong { white-space: nowrap; }
+@media (max-width: 480px) {
+  .dish-teaser { gap: 8px; padding: 10px; }
+  .dish-teaser .bb-option-img { width: 40px; height: 40px; }
+  .dish-teaser .bb-option-name { font-size: 0.72rem; letter-spacing: 0; }
+  .dish-teaser .bb-option-desc { font-size: 0.7rem; }
+  .dish-teaser .bb-option-price { font-size: 0.88rem; }
+  .cart-addon { gap: 8px; padding: 10px; }
+  .cart-addon-img { flex-basis: 40px; width: 40px; height: 40px; }
+  .cart-addon-text strong { font-size: 0.72rem; }
+  .cart-addon-text span { font-size: 0.7rem; }
+  .cart-addon { flex-wrap: wrap; }
+  .cart-addon-text { flex: 1 1 0; min-width: 0; }
+  .cart-addon-btn { flex: 1 1 100%; padding: 8px 10px; font-size: 0.78rem; }
+}
